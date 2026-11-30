@@ -12,5 +12,4 @@ verify_jwt = false
 
 [functions.workshop-recovery]
 verify_jwt = false
-# Réinitialisation publique par code à usage unique ; génération authentifiée,
-# mot de passe actuel revérifié et limitations contrôlées côté serveur.
+# MAJ129 : ancien point d’entrée fermé (HTTP410), aucune réinitialisation par code.

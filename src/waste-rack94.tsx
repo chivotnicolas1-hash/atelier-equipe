@@ -1,3 +1,4 @@
+import {demoRack129} from './lib/guest-demo129';
 import {useEffect,useRef,useState} from 'react';
 import {LockKeyhole,LockKeyholeOpen,LayoutGrid,Pencil} from 'lucide-react';
 import {supabase} from './lib/supabase';import {useAutoRefresh} from './lib/sync';
@@ -14,7 +15,7 @@ const stateLabel=(v:Fill108)=>v==='full'?'plein':v==='empty'?'vide':'non précis
 export default function WasteRack94({readonly=false}:{readonly?:boolean}){
  const generation=useRef(0);const[open,O]=useState(false),[rows,R]=useState<Cell[]>([]),[manager,M]=useState(false),[canEdit,C]=useState(false),[edit,E]=useState<Cell|null>(null),[text,T]=useState(''),[items,I]=useState<RackItem110[]>([]),[busy,B]=useState(false),[error,X]=useState('');
  useEffect(()=>()=>{++generation.current},[]);
- async function load(){const ticket=++generation.current;try{const r=await supabase.rpc('workshop_rack_read110');if(r.error)throw r.error;if(ticket!==generation.current)return;R(r.data.items||[]);M(!readonly&&!!r.data.can_manage);C(!readonly&&!!r.data.can_edit);X('')}catch(e:any){if(ticket===generation.current)X(e.code==='PGRST202'?'Exécute le SQL de la mise à jour 110.':e.message)}}
+ async function load(){if(readonly){R(demoRack129());M(false);C(false);X('');return}const ticket=++generation.current;try{const r=await supabase.rpc('workshop_rack_read110');if(r.error)throw r.error;if(ticket!==generation.current)return;R(r.data.items||[]);M(!readonly&&!!r.data.can_manage);C(!readonly&&!!r.data.can_edit);X('')}catch(e:any){if(ticket===generation.current)X(e.code==='PGRST202'?'Exécute le SQL de la mise à jour 110.':e.message)}}
  useEffect(()=>{if(open)void load()},[open]);useAutoRefresh(load,open&&!busy&&!edit);
  let parsed:RackItem110[]=[],parseError='';try{parsed=reconcileRack110(text,items)}catch(e:any){parseError=e.message}
  const enabled=canEdit&&(!edit?.locked||manager),dirty=!!edit&&(text!==edit.contents||JSON.stringify(parsed)!==JSON.stringify(contentsOf(edit)));

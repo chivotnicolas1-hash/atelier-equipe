@@ -1,0 +1,154 @@
+ATELIER FAYET 33 — MAJ129
+Préparée le 1er décembre 2026 à partir de MAJ128.
+Application complète. Aucun déploiement ou changement de production effectué ici.
+
+1 — NOTIFICATIONS OBLIGATOIRES SUR MOBILE UNIQUEMENT
+L’obligation concerne les téléphones et tablettes, avec l’exception existante des
+comptes Invité de démonstration. Sur PC, les notifications restent proposées dans
+Mon profil, mais leur activation n’est plus nécessaire pour ouvrir l’espace privé.
+La détection utilise le type d’appareil existant, pas la largeur de la fenêtre :
+réduire une fenêtre Windows ne transforme pas le PC en appareil mobile.
+Les droits d’accès PC restent inchangés : administrateur, modérateurs et directeur.
+L’écran atelier autorisé sans session n’est pas soumis à l’obligation.
+L’inscription du service worker démarre maintenant indépendamment de l’espace
+privé pour permettre l’activation lors d’une toute première connexion mobile.
+
+2 — BIBLIOTHÈQUE DE PICTOGRAMMES DES CIBLES
+Dans l’espace de gestion > Cibles du jour :
+- Ajouter une cible : choisir son pictogramme avant de créer la cible (administrateur).
+- Modifier les cibles : ouvrir « Choisir un pictogramme » sous la cible souhaitée,
+  choisir puis enregistrer (administrateur ou modérateur).
+- Les collaborateurs ayant uniquement le droit individuel de modifier les quantités
+  conservent ce droit, sans recevoir le droit de changer les pictogrammes.
+
+Dessins disponibles : automatique, freins, batterie, géométrie, climatisation,
+huile, radiateur de refroidissement, seringue, pare-brise, liquide, outillage et cible.
+Les dessins restent très clairs en arrière-plan comme auparavant. Les thèmes et
+le mode sombre sont conservés. « Automatique » reprend le choix d’après le nom.
+Le pictogramme appartient à la cible pour toutes les journées ; les quantités
+restent gérées jour par jour. Le choix se synchronise sur les autres appareils et
+sur l’écran atelier, y compris le PC autorisé sans connexion.
+Le fonctionnement et le calcul des contrôles qualité ne sont pas modifiés.
+
+3 — ALERTE DE COMMANDE LA SEMAINE SUIVANTE
+À l’ajout d’un article depuis un catalogue, une huile ou une cuve, ainsi qu’à
+l’enregistrement d’un article ajouté/modifié à la main, l’application vérifie la
+semaine qui SUIT celle de la commande concernée.
+Si un article correspondant s’y trouve déjà, en commande ouverte ou validée,
+un popup montre le produit, sa quantité et sa semaine. Annuler conserve le
+formulaire et n’enregistre pas l’ajout. Continuer permet de confirmer le besoin.
+L’alerte de doublon dans la commande actuelle est conservée.
+Pour une même huile en cuve, 500 L et 700 L de livraison sont rapprochés, même si
+le texte du volume diffère. Des conditionnements 60 L et 200 L restent distincts.
+Les articles déclarés en rupture dans la commande suivante ne sont pas présentés
+comme des quantités déjà commandées. Les produits réservés restent masqués aux
+collaborateurs par le filtre serveur existant.
+Une diminution de quantité ou une simple correction sans ajout ne redemande pas
+inutilement cette confirmation. Une vérification réseau échouée conserve la saisie
+et demande de réessayer ; elle ne prétend pas avoir vérifié l’absence de doublon.
+C’est une alerte préventive, pas une interdiction de commander ni une garantie
+contre deux ajouts simultanés sur deux commandes différentes.
+
+4 — SCANNER DE PLAQUE
+Un résultat unique et complet remplit désormais directement l’immatriculation.
+Une correction incertaine de chiffres est signalée dans le message : vérifier les
+caractères avant d’enregistrer le signalement. Si plusieurs résultats sont possibles,
+choisir la bonne proposition. Si aucune plaque complète n’est reconnue, réessayer
+ou saisir à la main. Le scanner ne valide jamais le signalement à ta place.
+La petite image de lecture est libérée après remplissage. La photo utilisée pour
+l’OCR reste locale : aucun envoi à Supabase, aucune pièce jointe automatique.
+Les photos ajoutées volontairement au formulaire restent, elles, enregistrées
+normalement lors de la validation de la fiche. Le gabarit et les traitements de
+MAJ128 sont conservés ; la lecture réelle dépend de la netteté, des reflets et de l’angle.
+
+5 — MOT DE PASSE OUBLIÉ
+« Récupération de mon compte », la génération de code et le formulaire de
+réinitialisation personnelle ont été retirés. Sur la connexion, Mot de passe oublié
+ouvre directement la demande par ID au responsable via le mécanisme existant.
+Il ne révèle pas si l’ID saisi existe. Le circuit de destinataires déjà configuré
+pour ces demandes est conservé. L’administrateur réinitialise après vérification
+de l’identité ; les délégations antérieures de traitement ne sont pas modifiées.
+Modifier son propre mot de passe depuis Mon profil reste disponible.
+Les anciennes fonctions de récupération par code perdent leurs droits d’appel.
+L’invalidation utilisée par workshop-accounts reste disponible : ne pas supprimer
+cette fonction ni les fonctions de réinitialisation administrateur.
+L’ancien point Edge workshop-recovery doit aussi recevoir le petit code de fermeture
+fourni : il renvoie HTTP410 et ne peut plus modifier un compte.
+
+6 — COMPTE INVITÉ
+Les mêmes composants et la même navigation que pour les collaborateurs sont
+utilisés avec des données de présentation : objectif et ratio, cibles/réalisé,
+affectation et horaires fictifs, tâche urgente, commandes fictives, demandes de
+déchets fictives et rack fictif. Les catalogues et la disposition de l’atelier
+restent ceux configurés dans l’application, en consultation.
+WorkOrder affiche toujours « ne fonctionne pas en mode invité ».
+Un sondage fictif est accessible par le raccourci de démonstration, sans vote réel.
+
+Demande de congé : le visiteur peut essayer le formulaire, simuler un envoi,
+modifier ou supprimer sa demande d’essai. Aucun RPC de création ou modification
+de congé n’est appelé. Ces demandes sont uniquement en mémoire pendant la session
+de cette page ; elles disparaissent à la fermeture ou au rechargement. Aucun
+responsable n’est notifié, aucun quota d’écriture n’est consommé pour ces essais.
+
+Signalement : l’unique fiche explicitement choisie par l’administrateur est l’exception
+aux données fictives. Son accès est maintenant vérifié par un lecteur SQL dédié,
+sans dépendre de l’ancienne adresse mail de l’administrateur.
+Pour choisir cette fiche : administrateur > Signalements > ouvrir UNE DE SES FICHES >
+« Utiliser comme unique signalement pour les invités ». Pour la retirer, rouvrir
+la fiche et utiliser le même bouton devenu « Retirer de la présentation invité ».
+L’ancien choix déjà enregistré est conservé. Sans choix, un message l’indique,
+sans afficher d’autre signalement. Les invités ne peuvent ni modifier ni supprimer
+la fiche ; aucun droit supplémentaire n’est donné sur les données de l’équipe.
+
+7 — INSTALLATION DANS CET ORDRE
+A. Conserver le ZIP MAJ128 pour référence. Les SQL précédents, dont MAJ128,
+   doivent déjà être installés. Aucun script historique n’est inclus inutilement.
+B. Supabase > SQL Editor : examiner puis exécuter EN ENTIER
+   supabase/129-cibles-commandes-invites.sql
+   Le script est transactionnel et réexécutable. Il ajoute les pictogrammes et
+   leurs lecteurs sécurisés, la vérification des doublons et le lecteur invité.
+   Il ferme les droits d’appel de l’ancienne récupération personnelle.
+   Il ne modifie aucune ancienne commande, fiche, présence, affectation ou demande.
+C. Exécuter supabase/129-verification-lecture-seule.sql.
+   Tous les indicateurs doivent être true. En cas d’erreur, conserver le message
+   exact et ne pas remplacer une fonction existante au hasard.
+D. Supabase > Edge Functions > workshop-recovery > modifier le code : remplacer
+   index.ts par supabase/functions/workshop-recovery/index.ts du ZIP puis déployer.
+   Cette fonction ne fait plus que fermer proprement l’ancien point d’entrée.
+   Conserver WORKSHOP_ALLOWED_ORIGINS déjà configuré. Aucune nouvelle clé.
+   Ne pas modifier/désactiver workshop-accounts, workshop-login ou workshop-push.
+E. GitHub : remplacer src, public, supabase, index.html et les fichiers de configuration
+   du ZIP (package.json, package-lock.json, tsconfig.json, vite.config.ts,
+   postcss.config.js). Retirer src/password-recovery117.tsx s’il reste sur GitHub.
+   Garder les variables Cloudflare existantes, notamment Supabase et VAPID.
+   Ne pas ajouter _redirects, node_modules, dist ou les anciens ZIP.
+F. Attendre la réussite Cloudflare puis fermer et rouvrir l’application.
+   Le remplacement GitHub ne déploie pas les Edge Functions de Supabase : étape D
+   à faire séparément. Les SQL ne sont pas exécutés automatiquement par GitHub.
+
+8 — VÉRIFICATIONS APRÈS INSTALLATION
+- PC : se connecter sans obligation d’activation des notifications.
+- Mobile réel : refus bloquant, activation ouvrant l’espace ; refus système à
+  corriger dans les réglages, l’application ne pouvant pas forcer une autorisation.
+- Ajouter/modifier une cible et vérifier son pictogramme sur un second appareil
+  et sur l’écran atelier au prochain cycle d’environ 20 secondes.
+- Vérifier l’alerte sur un produit déjà réellement prévu la semaine suivante.
+- Scanner une plaque réelle et vérifier son texte ; aucune photo de lecture jointe.
+- Essayer le compte invité : horaires et poste cohérents entre Ma journée et le plan,
+  essai de congé sans envoi et consultation de la seule fiche choisie.
+
+9 — TESTS, LIMITES ET RESSOURCES
+Compilation TypeScript/Vite, tests SQL isolés, permissions et tests des composants
+avec interactions DOM effectués. Rapport détaillé inclus. Le navigateur Chromium
+n’était pas exécutable ici et son téléchargement a échoué : aucun test visuel réel
+en navigateur, caméra de téléphone ou livraison push n’est revendiqué.
+Les composants sont testés avec des réponses serveur et médias contrôlés ; aucune
+fausse donnée n’a été créée dans Supabase de production.
+Aucun abonnement, API payante ou dépendance de production ajouté. Le contrôle des
+notifications ne fait plus de requête obligatoire sur PC. Une petite lecture des
+pictogrammes utilise le cycle existant ; les vérifications de doublon sont faites
+lors des ajouts. La consommation totale de vos quotas gratuits n’est pas mesurée.
+
+ZIP : application complète, deux SQL129, code Edge de fermeture, ce guide et
+rapport actuel. Sans builds, dépendances installées, fixtures/tests, archives
+imbriquées, anciennes notices/migrations ni secrets privés.
