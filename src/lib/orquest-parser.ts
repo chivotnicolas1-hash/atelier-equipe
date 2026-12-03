@@ -10,7 +10,8 @@ export function readCell(raw:string,date:string):ImportDay{
  const text=norm(raw);const slots:Slot[]=[];
  for(const m of raw.matchAll(/(\d{1,2}[:h]\d{2})\s*[-–—]\s*(\d{1,2}[:h]\d{2})/g))slots.push({start:m[1].replace('h',':').padStart(5,'0'),end:m[2].replace('h',':').padStart(5,'0')});
  let status='unknown',review=false;
- if(/maladie|absence|absent/.test(text)){status='absent';review=true;}
+ if(/\breunion\b/.test(text)){status='meeting';review=true;}
+ else if(/maladie|absence|absent/.test(text)){status='absent';review=true;}
  else if(/formation/.test(text)){status='unknown';review=true;}
  else if(/conge|vacances/.test(text)){status='leave';review=true;}
  else if(/non affecte|libre|repos/.test(text)){status='rest';review=slots.length>0;}

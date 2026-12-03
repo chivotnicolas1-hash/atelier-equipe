@@ -1,0 +1,17 @@
+.weekly-order .weekly-order-content li:has(>.order-line-main133){display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,.65fr);align-items:center;gap:14px}
+.weekly-order .weekly-order-content li:has(>.order-line-main133):not(:has(>.order-line-comment133)){grid-template-columns:minmax(0,1fr)}
+.order-line-main133{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}.order-line-main133>strong{flex-shrink:0;white-space:nowrap}.order-line-comment133{min-width:0;border-left:2px solid var(--ui-line,#d4e2ed);padding:3px 0 3px 12px;color:var(--ui-text,#244460)}.order-line-comment133>span{display:block;font-size:.63rem;letter-spacing:.05em;text-transform:uppercase;opacity:.65}.order-line-comment133>p{margin:3px 0 0;font-size:.78rem;line-height:1.45;overflow-wrap:anywhere;white-space:pre-wrap}
+.order-item textarea.order-comment-input133{width:100%;min-height:72px;resize:vertical;font:inherit;line-height:1.5}.order-item .order-comment-hint133{font-size:.72rem;color:var(--ui-muted,#60758a);margin:5px 0 10px}
+.atelier-plan126 .bay-drawing>.management-model133{display:block;width:100%!important;height:100%!important;max-width:185px;overflow:visible}
+@media(max-width:700px){
+ .daily-cibles.cibles-compact .cibles-grid.cibles-layout133{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .daily-cibles.cibles-compact .cibles-grid.cibles-layout133>.cible-sale{grid-column:span 2}
+ .daily-cibles.cibles-compact .cibles-grid.cibles-layout133>.cible-sale.cible-last-single133{grid-column:2/span 2}
+ .daily-cibles.cibles-compact .cibles-grid.cibles-layout133>.quality-cible{grid-column:1/-1}
+ .display-targets87 .display-targets-grid87{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .display-targets87 .display-targets-grid87>.sales-target-wrap123{grid-column:span 2}
+ .display-targets87 .display-targets-grid87>.sales-target-wrap123.cible-last-single133{grid-column:2/span 2}
+ .display-targets87 .display-targets-grid87>.display-quality87{grid-column:1/-1}
+ .weekly-order .weekly-order-content li:has(>.order-line-comment133){grid-template-columns:minmax(0,1fr) minmax(85px,.7fr);gap:10px}
+ .order-line-comment133{padding-left:8px}.order-line-comment133>p{font-size:.72rem}
+}

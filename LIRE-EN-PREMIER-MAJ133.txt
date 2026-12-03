@@ -1,0 +1,104 @@
+ATELIER FAYET 33 — MAJ133
+Commentaires de commandes, cibles mobiles, WorkOrder, gestion en 3D et réunions
+Préparée le 3 décembre 2026 à partir de MAJ132.
+Aucun déploiement ni changement de données de production effectué ici.
+
+1 — COMMENTAIRE FACULTATIF PAR ARTICLE
+Consommables > Modifier la liste : chaque ligne propose Commentaire (facultatif).
+Exemples : trouvé chez un autre fournisseur, conditionnement différent, équivalent.
+Limite : 500 caractères. Il est possible de laisser le champ vide ou de l’effacer.
+Enregistrer la demande AVANT de la valider, comme pour les autres modifications.
+
+Le commentaire s’affiche à droite de l’article dans la commande développée,
+y compris après validation. Il est également repris dans l’export PDF.
+Il est conservé quand un autre article est ajouté depuis le catalogue.
+Les droits ne changent pas : après validation, les collaborateurs ne peuvent
+plus modifier les lignes ; l’administration et la modération conservent leurs
+commandes de correction. La protection des produits réservés est conservée.
+Une correction d’une commande déjà validée suit le fonctionnement existant et
+la remet en attente de validation.
+
+2 — CIBLES SUR MOBILE
+Si le nombre de cibles de vente est impair, la dernière est centrée, en gardant
+les proportions des autres cases. Les contrôles qualité ne sont pas comptés
+pour ce placement et restent séparés en dessous.
+Cette disposition ne s’applique qu’aux fenêtres mobiles jusqu’à 700 px de large.
+La disposition ordinateur n’est pas changée. La même règle s’applique aux
+cibles de l’écran atelier lorsqu’il est consulté sur une largeur mobile.
+
+3 — WORKORDER
+Tous les vrais boutons WorkOrder utilisent désormais le lien HTTPS existant,
+dans l’onglet courant. Aucun nouvel onglet, popup, iframe ou lien de lancement
+d’application n’est utilisé. La page WorkOrder remplace alors la page affichée ;
+le retour du navigateur permet de revenir vers Atelier Fayet 33.
+
+La confirmation de présence conserve ses contrôles et précède la navigation
+si elle doit encore être faite. Une présence déjà confirmée n’est pas confirmée
+à nouveau. Les jours futurs ne déclenchent pas de confirmation.
+Le compte invité conserve le message de démonstration et n’ouvre pas WorkOrder.
+Le bouton en maintenance utilise aussi l’ouverture dans l’onglet courant.
+
+L’application ne peut pas modifier les associations de liens du système Android
+ou les redirections imposées par le site distant. Elle envoie un lien Web HTTPS
+normal ; elle ne force aucun lancement d’application externe.
+Sur PC, quitter la page peut mettre fin à la session selon la règle de sécurité
+déjà présente dans l’application. Ce mécanisme de sécurité n’a pas été modifié.
+
+4 — PICTOGRAMMES DES ESPACES DE GESTION
+Gestion atelier 1 et 2 : comptoir atelier en relief, écran et documents.
+Organisation (bureau) : bureau en relief avec plateau distinct et siège.
+Le même pictogramme sert de fond très clair à Mon poste pour une personne qui
+y est affectée. Les ponts, leurs positions et les affectations ne sont pas modifiés.
+Le choix Bureau utilise l’identifiant organisation ou un nom contenant
+Organisation/Bureau pour les postes personnalisés ; les autres espaces office
+utilisent le comptoir de gestion. Aucun nom de poste n’est réécrit en base.
+
+5 — STATUT EN RÉUNION
+Import du planning PDF : En réunion figure dans la liste des statuts.
+Un libellé Réunion lisible dans le PDF est aussi reconnu automatiquement.
+Comme une absence à vérifier, cette journée est décochée par défaut : vérifier
+la lecture et la cocher volontairement avant d’enregistrer.
+
+Le statut est conservé dans les horaires et affiché dans les vues qui utilisent
+les libellés de présence, notamment Mes horaires de la semaine.
+Il désigne une journée non disponible aux postes de l’atelier : pas de créneau
+d’atelier, d’affectation ou de confirmation de présence pour cette journée.
+Il ne représente pas une réunion limitée à une partie d’un créneau horaire.
+L’option est aussi présente dans la modification manuelle des horaires pour
+permettre de corriger ensuite le statut. Les droits horaires restent inchangés.
+L’import ne remplace pas les journées existantes sans l’option Remplacer et
+conserve la protection des journées déjà confirmées.
+
+6 — INSTALLATION
+Conserver le ZIP MAJ132 comme sauvegarde. Les précédents SQL doivent être installés.
+
+A. Supabase > SQL Editor : examiner puis exécuter entièrement
+   supabase/133-commandes-reunions.sql
+   Le script ajoute trois fonctions et ajoute meeting aux statuts autorisés.
+   Il n’écrit aucun commentaire ni aucune journée à son installation et conserve
+   les moteurs précédents. Aucun compte, secret, nouvelle table ou API payante.
+B. Exécuter supabase/133-verification-lecture-seule.sql.
+   Tous les indicateurs doivent être true.
+C. Remplacer les fichiers GitHub avec ceux du ZIP : src, public, supabase,
+   index.html, package.json, package-lock.json, postcss.config.js, tsconfig.json,
+   vite.config.ts. Conserver les variables Cloudflare existantes.
+   Aucune fonction Edge à redéployer et aucun nouveau secret.
+D. Attendre la réussite du déploiement, puis fermer et rouvrir les applications
+   et onglets de l’équipe pour utiliser le nouveau formulaire de sauvegarde.
+   Ne pas conserver une ancienne page en cache pour modifier les commandes.
+   Ne pas ajouter _redirects, dist, node_modules, PDF privés ou ZIP au dépôt.
+
+7 — VÉRIFICATION APRÈS INSTALLATION
+- Ajouter un commentaire, enregistrer, développer la commande : il apparaît
+  à droite du bon article. Ajouter une autre référence et vérifier qu’il reste.
+- Valider la commande et vérifier que le commentaire reste visible.
+- Sur téléphone, tester cinq cibles de vente : la cinquième est centrée ;
+  sur ordinateur, la disposition reste normale.
+- Ouvrir WorkOrder : même onglet et aucune fenêtre vide créée.
+- Consulter les trois espaces de gestion et Mon poste : comptoirs / bureau distincts.
+- Importer une journée En réunion en la cochant puis consulter ses horaires.
+  Vérifier aussi qu’une présence déjà confirmée n’est pas remplacée par l’import.
+
+Guide et rapport de tests courants inclus. Aucun test sur un téléphone physique,
+aucun envoi réseau à votre Supabase et aucun changement de production n’est revendiqué.
+Les anciens guides, anciens SQL, dépendances, builds et essais sont exclus du ZIP.
