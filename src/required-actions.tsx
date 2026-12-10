@@ -7,7 +7,7 @@ import Polls from './polls';
 import {safeLink} from './lib/links';
 export default function RequiredActions({children}:{children:ReactNode}){
  const [rows,setRows]=useState<any[]|null>(null),[error,setError]=useState(''),[opened,setOpened]=useState(''),[busy,setBusy]=useState(false);
- async function load(){const {data,error}=await supabase.rpc('workshop_required_buttons');if(error)setError(error.message);else{setRows(data||[]);setError('')}}
+ async function load(){const {data,error}=await supabase.rpc('workshop_required_buttons135');if(error)setError(error.message);else{setRows(data||[]);setError('')}}
  useEffect(()=>{void load();const t=setSyncInterval(()=>void load(),20000);const f=()=>void load();window.addEventListener('workshop-required-refresh',f);return()=>{clearSyncInterval(t);window.removeEventListener('workshop-required-refresh',f)}},[]);
  if(rows===null&&!error)return <LoadingScreen/>;
  if(rows?.length===0)return <>{children}</>;

@@ -1,0 +1,97 @@
+ATELIER FAYET 33 — MAJ135
+Camionnette du pont utilitaire et sondages à réponse libre
+Préparée le 10 décembre 2026 à partir de MAJ134.
+
+1 — INSTALLATION, DANS CET ORDRE
+Conserver le ZIP précédent comme sauvegarde. Les migrations précédentes doivent
+déjà être installées, notamment MAJ133 pour les commentaires et En réunion.
+
+A. Supabase > SQL Editor : ouvrir puis exécuter entièrement
+   supabase/135-sondages-texte-libre.sql
+   Ce script ajoute deux tables privées, sept fonctions de l'application et une
+   protection de compatibilité avec les anciens lecteurs de sondages.
+   Aucune ligne de sondage existant n'est réécrite à l'installation.
+   Il peut être réexécuté sans créer une deuxième table ou un deuxième sondage.
+
+B. Exécuter supabase/135-verification-lecture-seule.sql.
+   Tous les indicateurs de verification135 doivent être true.
+   Cette vérification ne crée aucune réponse ni aucun sondage de test.
+
+C. Remplacer les fichiers du projet GitHub par ceux de cette archive : src,
+   public, supabase, index.html et les fichiers de configuration habituels.
+   Conserver les variables de build Cloudflare existantes, attendre le succès
+   du déploiement, puis fermer et rouvrir l'application sur chaque appareil.
+   Ne pas ajouter _redirects, node_modules, dist ou le ZIP dans le projet.
+   Aucun nouveau secret, fournisseur, abonnement ou déploiement Edge requis.
+
+IMPORTANT : installer le SQL avant le code du site. Le nouveau site utilise les
+nouveaux lecteurs même pour les sondages à choix et les obligations existantes.
+
+2 — CAMIONNETTE
+Le poste Méca légère (pont utilitaire), identifiant stable mecalegere, utilise
+maintenant une camionnette 1,5 t en relief. Le plan, le mode écran et le fond de
+Mon poste partagent le même dessin et conservent l'orientation du poste.
+Les autres ponts conservent leur voiture. Les postes de gestion sont inchangés.
+Le dessin ne modifie ni la capacité de levage, ni les compétences, ni les
+affectations, ni les informations techniques enregistrées sur le pont.
+
+3 — CRÉER UN SONDAGE TEXTE
+Depuis l'espace de gestion : Paramètres application > Gérer les boutons >
+Gérer les sondages. Créer un sondage et choisir le type Texte libre.
+Renseigner la question et, si souhaité, la description.
+Les sondages à choix unique et à choix multiples sont toujours disponibles.
+
+L'administrateur peut cocher Réponse obligatoire avant d'utiliser l'application
+et expliquer pourquoi. Le réglage est aussi accessible sur la fiche du sondage.
+Un modérateur peut créer et gérer un sondage texte facultatif ; rendre un
+sondage obligatoire reste réservé à l'administrateur, comme les boutons.
+Pour un accès facultatif, associer le sondage à un bouton personnalisé comme
+auparavant. L'obligation d'un bouton lié au sondage reste compatible.
+Les exemptions de l'écran obligatoire restent celles des rôles de gestion,
+directeur et invité. Un sondage fermé ne bloque plus l'accès.
+
+4 — RÉPONDRE
+Le collaborateur peut écrire entre 1 et 4000 caractères, ou cocher
+Ne se prononce pas. L'abstention est une participation valide, y compris pour
+un sondage obligatoire. Une réponse vide sans abstention n'est pas acceptée.
+
+Je préfère rester anonyme est indépendant : on peut l'utiliser pour un texte
+ou pour une abstention. Le nom est alors masqué aux gestionnaires de
+l'application, ainsi que l'identifiant de réponse et les dates de correction.
+La participation reste liée techniquement au compte dans une table privée
+Supabase pour éviter les doublons, permettre à son auteur de modifier sa
+réponse et lever l'obligation. Il ne s'agit pas d'un anonymat irréversible
+vis-à-vis du propriétaire technique du projet Supabase. Ne pas signer le texte
+ou y inclure son identité si l'on souhaite rester anonyme.
+
+Une réponse personnelle peut être modifiée tant que le sondage est ouvert.
+L'actualisation de fond ne remplace pas un texte en cours de rédaction.
+En cas de modification concurrente, le texte est conservé et un message invite
+à rouvrir le sondage pour retrouver la version enregistrée.
+
+5 — GESTION ET RÉSULTATS
+Administrateur et modérateurs voient les réponses nominatives et anonymes.
+Ils peuvent corriger ou supprimer une réponse nominative, avec contrôle de
+version ; ils ne peuvent pas corriger individuellement une réponse anonyme.
+Supprimer une réponse nominative rétablit l'obligation si elle est encore active.
+La fermeture, la suppression du sondage et la publication des résultats
+conservent leurs commandes existantes. Les résultats texte ne deviennent
+consultables par les collaborateurs qu'après fermeture et publication, sans
+les noms des répondants. Les invités n'accèdent pas aux réponses texte réelles.
+
+6 — VALIDATION ET RETOUR ARRIÈRE
+Voir RAPPORT-TESTS-MAJ135.md pour les vérifications et leurs limites.
+Aucun déploiement ni test sur les données de production n'a été effectué ici.
+Après installation : essayer d'abord un sondage facultatif, un texte nominatif,
+une abstention anonyme, puis l'obligation avec un compte collaborateur de test.
+
+Pour arrêter un sondage obligatoire : désactiver son réglage obligatoire et,
+si nécessaire, celui de son bouton personnalisé, ou fermer le sondage.
+Pour revenir au code précédent : sauvegarder les nouvelles réponses, fermer
+les sondages texte et désactiver leurs boutons avant de restaurer MAJ134.
+Ne pas supprimer les tables privées : elles conservent les textes. Les laisser
+en place ne modifie pas les sondages à choix précédents. L'ancien site ne sait
+pas présenter les réponses texte, d'où la fermeture préalable nécessaire.
+
+L'archive contient l'application complète, le SQL de cette mise à jour et les
+documents actuels. Les anciens guides, anciens SQL et fichiers de test sont exclus.
